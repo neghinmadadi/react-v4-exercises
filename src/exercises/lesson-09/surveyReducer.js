@@ -37,11 +37,13 @@ const createNewQuestion = (payload, questionsLength) => ({
 });
 
 export function surveyReducer(state, action) {
+  console.log('Previous State: ', state);
+  console.log('Dispatch: ', action);
   switch (action.type) {
     // ===== MVP ACTIONS (ALREADY WORKING) =====
 
-    case 'ADD_QUESTION':
-      return {
+    case 'ADD_QUESTION': {
+      const nextState = {
         ...state,
         questions: [
           ...state.questions,
@@ -52,6 +54,9 @@ export function surveyReducer(state, action) {
           lastModified: new Date().toISOString().split('T')[0],
         },
       };
+      // console.log('Next State ADD: ', nextState);
+      return nextState;
+    }
 
     case 'ADD_OPTION':
       return {
@@ -94,15 +99,34 @@ export function surveyReducer(state, action) {
     // ===== END MVP ACTIONS =========
     // ===== STUDENT IMPLEMENTATION TASKS =====
 
-    case 'UPDATE_QUESTION_TEXT':
-      // TODO: Implement this action
-      console.log('TODO: Implement UPDATE_QUESTION_TEXT action');
-      return state;
+    case 'UPDATE_QUESTION_TEXT': {
+      const nextState = {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.id
+            ? { ...question, question: action.payload.newText }
+            : question
+        ),
+      };
+      return nextState;
+    }
 
-    case 'DELETE_QUESTION':
-      // TODO: Implement this action
-      console.log('TODO: Implement DELETE_QUESTION action');
-      return state;
+    case 'DELETE_QUESTION': {
+      const nextState = {
+        ...state,
+        questions: state.questions.filter(
+          (question) => question.id !== action.payload.id
+        ),
+        ui: {
+          ...state.ui,
+          editingQuestionId:
+            state.ui.editingQuestionId === action.payload.id
+              ? null
+              : state.ui.editingQuestionId,
+        },
+      };
+      return nextState;
+    }
 
     default:
       return state;
