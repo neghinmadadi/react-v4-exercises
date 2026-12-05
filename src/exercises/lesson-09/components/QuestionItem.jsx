@@ -97,8 +97,14 @@ export function QuestionItem({ question }) {
               value={workingText}
               onChange={(event) => setWorkingText(event.target.value)}
             />
-            <button type="submit">Save</button>
-            <button type="button" onClick={handleCancel}>
+            <button className={styles['save-btn']} type="submit">
+              Save
+            </button>
+            <button
+              className={styles['cancel-btn']}
+              type="button"
+              onClick={handleCancel}
+            >
               Cancel
             </button>
           </form>
