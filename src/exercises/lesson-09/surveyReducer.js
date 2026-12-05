@@ -48,6 +48,7 @@ export const SURVEY_ACTIONS = {
   UPDATE_OPTION_TEXT: 'UPDATE_OPTION_TEXT',
   DELETE_OPTION_FROM_QUESTION: 'DELETE_OPTION_FROM_QUESTION',
 };
+
 export function surveyReducer(state, action) {
   console.log('Previous State: ', state);
   console.log('Dispatch: ', action);
