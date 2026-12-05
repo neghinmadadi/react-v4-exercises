@@ -128,6 +128,63 @@ export function surveyReducer(state, action) {
       return nextState;
     }
 
+    case 'ADD_OPTION_TO_QUESTION': {
+      const nextState = {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.questionId &&
+          question.type === QUESTION_TYPES.MULTIPLE_CHOICE
+            ? {
+                ...question,
+                options: [...question.options, action.payload.optionText],
+              }
+            : question
+        ),
+      };
+      return nextState;
+    }
+
+    case 'UPDATE_OPTION_TEXT': {
+      const nextState = {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.questionId
+            ? {
+                ...question,
+                options: question.options.map((option, index) =>
+                  index === action.payload.optionIndex
+                    ? action.payload.newText
+                    : option
+                ),
+              }
+            : question
+        ),
+      };
+      return nextState;
+    }
+
+    case 'DELETE_OPTION_FROM_QUESTION': {
+      const nextState = {
+        ...state,
+        questions: state.questions.map((question) => {
+          if (question.id !== action.payload.questionId) return question;
+
+          const canDelete =
+            question.type !== QUESTION_TYPES.MULTIPLE_CHOICE ||
+            question.options.length > 2;
+          if (!canDelete) return question;
+
+          return {
+            ...question,
+            options: question.options.filter(
+              (option, index) => index !== action.payload.optionIndex
+            ),
+          };
+        }),
+      };
+      return nextState;
+    }
+
     default:
       return state;
   }
