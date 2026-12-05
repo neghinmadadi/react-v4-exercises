@@ -1,13 +1,13 @@
 import { useContext, useState } from 'react';
 import { SurveyContext } from '../SurveyContext';
-import { QUESTION_TYPES } from '../surveyReducer';
+import { QUESTION_TYPES, SURVEY_ACTIONS } from '../surveyReducer';
 import styles from '../StudentWork.module.css';
 
-// Question Item Component - Students will add Edit/Delete functionality here
 export function QuestionItem({ question }) {
-  //HINT: use these with controlled form
   const [workingText, setWorkingText] = useState(question.question);
-  const { dispatch } = useContext(SurveyContext);
+  const { state, dispatch } = useContext(SurveyContext);
+
+  const isEditing = state.ui.editingQuestionId === question.id;
 
   // Helper function to convert type to title case
   const formatQuestionType = (type) => {
@@ -17,22 +17,51 @@ export function QuestionItem({ question }) {
       .join('-');
   };
 
-  // TODO: Students will add edit functionality here
   const handleEdit = () => {
-    console.log('TODO: Implement edit functionality');
-    // Hint: Use SET_EDITING_QUESTION action
+    setWorkingText(question.question);
+    dispatch({
+      type: SURVEY_ACTIONS.SET_EDITING_QUESTION,
+      payload: { questionId: question.id },
+    });
   };
 
-  // TODO: Students will add save functionality here
-  const handleSave = () => {
-    console.log('TODO: Implement save functionality');
-    // Hint: Use UPDATE_QUESTION_TEXT action with workingText
+  const handleSave = (event) => {
+    event.preventDefault();
+    // return if input field is empty
+    if (!workingText.trim()) return;
+    dispatch({
+      type: SURVEY_ACTIONS.UPDATE_QUESTION_TEXT,
+      payload: {
+        id: question.id,
+        newText: workingText.trim(),
+      },
+    });
+    // exit edit mode
+    dispatch({
+      type: SURVEY_ACTIONS.SET_EDITING_QUESTION,
+      payload: { questionId: null },
+    });
   };
 
-  // TODO: Students will add delete functionality here
+  const handleCancel = () => {
+    setWorkingText(question.question);
+    dispatch({
+      type: SURVEY_ACTIONS.SET_EDITING_QUESTION,
+      payload: { questionId: null },
+    });
+  };
+
   const handleDelete = () => {
-    console.log('TODO: Implement delete functionality');
-    // Hint: Show confirmation dialog, then use DELETE_QUESTION action
+    const isDeletingConfirm = window.confirm(
+      'Are you sure you want to delete this question?'
+    );
+
+    if (isDeletingConfirm) {
+      dispatch({
+        type: SURVEY_ACTIONS.DELETE_QUESTION,
+        payload: { id: question.id },
+      });
+    }
   };
 
   return (
@@ -42,19 +71,40 @@ export function QuestionItem({ question }) {
           Question Type: {formatQuestionType(question.type)}
         </span>
         <div className={styles['question-actions']}>
-          {/* TODO: Students add Edit and Delete buttons here */}
-          <button className={styles['edit-btn']} onClick={handleEdit}>
-            Edit (TODO)
+          <button
+            className={styles['edit-btn']}
+            onClick={isEditing ? handleCancel : handleEdit}
+          >
+            {isEditing ? 'Cancel' : 'Edit'}
           </button>
-          <button className={styles['delete-btn']} onClick={handleDelete}>
-            Delete (TODO)
+
+          <button
+            className={styles['delete-btn']}
+            type="button"
+            onClick={handleDelete}
+          >
+            Delete
           </button>
         </div>
       </div>
 
-      {/* TODO: Students will add conditional controlled form to edit question here */}
       <div className={styles['question-content']}>
-        <h3>{question.question}</h3>
+        {isEditing ? (
+          <form onSubmit={handleSave}>
+            <input
+              type="text"
+              aria-label="Question text"
+              value={workingText}
+              onChange={(event) => setWorkingText(event.target.value)}
+            />
+            <button type="submit">Save</button>
+            <button type="button" onClick={handleCancel}>
+              Cancel
+            </button>
+          </form>
+        ) : (
+          <h3>{question.question}</h3>
+        )}
       </div>
 
       {question.type === QUESTION_TYPES.MULTIPLE_CHOICE && (

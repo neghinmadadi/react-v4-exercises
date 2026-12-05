@@ -36,6 +36,18 @@ const createNewQuestion = (payload, questionsLength) => ({
       : []),
 });
 
+export const SURVEY_ACTIONS = {
+  ADD_QUESTION: 'ADD_QUESTION',
+  ADD_OPTION: 'ADD_OPTION',
+  SET_EDITING_QUESTION: 'SET_EDITING_QUESTION',
+  UPDATE_SURVEY_TITLE: 'UPDATE_SURVEY_TITLE',
+  TOGGLE_PREVIEW_MODE: 'TOGGLE_PREVIEW_MODE',
+  UPDATE_QUESTION_TEXT: 'UPDATE_QUESTION_TEXT',
+  DELETE_QUESTION: 'DELETE_QUESTION',
+  ADD_OPTION_TO_QUESTION: 'ADD_OPTION_TO_QUESTION',
+  UPDATE_OPTION_TEXT: 'UPDATE_OPTION_TEXT',
+  DELETE_OPTION_FROM_QUESTION: 'DELETE_OPTION_FROM_QUESTION',
+};
 export function surveyReducer(state, action) {
   console.log('Previous State: ', state);
   console.log('Dispatch: ', action);
@@ -54,7 +66,6 @@ export function surveyReducer(state, action) {
           lastModified: new Date().toISOString().split('T')[0],
         },
       };
-      // console.log('Next State ADD: ', nextState);
       return nextState;
     }
 
