@@ -2,6 +2,7 @@ import { useContext, useState } from 'react';
 import { SurveyContext } from '../SurveyContext';
 import { QUESTION_TYPES, SURVEY_ACTIONS } from '../surveyReducer';
 import styles from '../StudentWork.module.css';
+import OptionItem from './OptionItem';
 
 export function QuestionItem({ question }) {
   const [workingText, setWorkingText] = useState(question.question);
@@ -52,14 +53,28 @@ export function QuestionItem({ question }) {
   };
 
   const handleDelete = () => {
-    const isDeletingConfirm = window.confirm(
+    const isDeletingConfirmed = window.confirm(
       'Are you sure you want to delete this question?'
     );
 
-    if (isDeletingConfirm) {
+    if (isDeletingConfirmed) {
       dispatch({
         type: SURVEY_ACTIONS.DELETE_QUESTION,
         payload: { id: question.id },
+      });
+    }
+  };
+
+  const handleAddingOption = () => {
+    const newOption = prompt('Enter a new option:');
+
+    if (newOption?.trim()) {
+      dispatch({
+        type: SURVEY_ACTIONS.ADD_OPTION_TO_QUESTION,
+        payload: {
+          questionId: question.id,
+          optionText: newOption.trim(),
+        },
       });
     }
   };
@@ -93,6 +108,7 @@ export function QuestionItem({ question }) {
           <form onSubmit={handleSave}>
             <input
               type="text"
+              className={styles['question-input']}
               aria-label="Question text"
               value={workingText}
               onChange={(event) => setWorkingText(event.target.value)}
@@ -117,12 +133,32 @@ export function QuestionItem({ question }) {
         <div className={styles['options-section']}>
           <h4>Answer Options:</h4>
           <ul>
-            {question.options.map((option, index) => (
-              <li key={index} className={styles['option-item']}>
-                <span className={styles['option-text']}>{option}</span>
-              </li>
-            ))}
+            {isEditing
+              ? question.options.map((option, index) => (
+                  <OptionItem
+                    key={`${index}-${option}`}
+                    questionId={question.id}
+                    option={option}
+                    optionIndex={index}
+                    canDelete={question.options.length > 2}
+                  />
+                ))
+              : question.options.map((option, index) => (
+                  <li key={index} className={styles['option-item']}>
+                    <span className={styles['option-text']}>{option}</span>
+                  </li>
+                ))}
           </ul>
+
+          {isEditing && (
+            <button
+              type="button"
+              className={styles['add-option-btn']}
+              onClick={handleAddingOption}
+            >
+              + Add Option
+            </button>
+          )}
         </div>
       )}
     </div>
