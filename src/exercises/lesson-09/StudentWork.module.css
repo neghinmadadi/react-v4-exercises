@@ -255,7 +255,8 @@
 }
 
 .option-edit-btn,
-.option-delete-btn {
+.option-delete-btn,
+.option-save-btn {
   padding: 4px 8px;
   border: none;
   border-radius: 3px;
@@ -281,6 +282,15 @@
 
 .option-delete-btn:hover {
   background: #c82333;
+}
+
+.option-save-btn {
+  background: #4caf50;
+  color: white;
+}
+
+.option-save-btn:hover {
+  background: #3e8e41;
 }
 
 .add-option {

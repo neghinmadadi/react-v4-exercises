@@ -50,8 +50,6 @@ export const SURVEY_ACTIONS = {
 };
 
 export function surveyReducer(state, action) {
-  console.log('Previous State: ', state);
-  console.log('Dispatch: ', action);
   switch (action.type) {
     // ===== MVP ACTIONS (ALREADY WORKING) =====
 
