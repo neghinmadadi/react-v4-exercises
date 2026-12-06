@@ -24,7 +24,7 @@ function OptionItem({ questionId, option, optionIndex, canDelete }) {
   const handleDelete = () => {
     dispatch({
       type: SURVEY_ACTIONS.DELETE_OPTION_FROM_QUESTION,
-      paylod: {
+      payload: {
         questionId,
         optionIndex,
       },
@@ -32,19 +32,20 @@ function OptionItem({ questionId, option, optionIndex, canDelete }) {
   };
 
   return (
-    <div>
+    <li className={styles['option-item']}>
       <form onSubmit={handleSave}>
         <input
           type="text"
-          aria-label="Question text"
+          aria-label="Option"
+          className={styles['option-input-row']}
           value={workingText}
           onChange={(event) => setWorkingText(event.target.value)}
         />
-        <button className={styles['save-btn']} type="submit">
+        <button className={styles['option-save-btn']} type="submit">
           Save
         </button>
         <button
-          className={styles['delete-btn']}
+          className={styles['option-delete-btn']}
           type="button"
           onClick={handleDelete}
           disabled={!canDelete}
@@ -52,7 +53,7 @@ function OptionItem({ questionId, option, optionIndex, canDelete }) {
           Delete
         </button>
       </form>
-    </div>
+    </li>
   );
 }
 
