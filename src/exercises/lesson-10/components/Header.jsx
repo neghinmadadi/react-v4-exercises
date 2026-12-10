@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export default function Header({ user }) {
   // Active link styling helper
@@ -10,6 +10,7 @@ export default function Header({ user }) {
     backgroundColor: isActive ? '#eee' : 'transparent',
   });
 
+  const baseUrl = '/lessons/lesson-10';
   return (
     <header style={{ padding: 12, borderBottom: '1px solid #ddd' }}>
       <h1 style={{ margin: 0 }}>Lesson 10 Routing Demo</h1>
@@ -22,6 +23,17 @@ export default function Header({ user }) {
         >
           History API (MDN)
         </a>
+        <NavLink to={`${baseUrl}`} style={navLinkStyles} end>
+          Home
+        </NavLink>
+        <NavLink to={`${baseUrl}/checkout`} style={navLinkStyles}>
+          Checkout
+        </NavLink>
+        {user.isLoggedIn && (
+          <NavLink to={`${baseUrl}/account`} style={navLinkStyles}>
+            Account
+          </NavLink>
+        )}
       </nav>
 
       <div style={{ marginTop: 8 }}>
