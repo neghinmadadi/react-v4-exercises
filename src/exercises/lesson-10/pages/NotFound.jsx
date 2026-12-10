@@ -7,7 +7,7 @@ export default function NotFound() {
     <section>
       <h2>404: Not Found</h2>
       <p>
-        <code>{pathname}</code>
+        No page exists at <code>{pathname}</code>
       </p>
       <Link to="..">Go Home</Link>
     </section>
